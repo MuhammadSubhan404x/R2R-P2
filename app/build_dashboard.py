@@ -1,6 +1,7 @@
-"""Build app/dashboard.html from the committed results: `python app/build_dashboard.py`.
+"""Build the dashboard from the committed results: `python app/build_dashboard.py`.
 
-Read-only: it never trains or scores. The page is self-contained and works offline.
+Read-only: it never trains or scores. The page is self-contained and works offline. It is written
+twice: app/dashboard.html, and index.html so that the main site address shows it too.
 """
 
 import json
@@ -12,6 +13,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
 APP = ROOT / "app"
+PAGES = (APP / "dashboard.html", ROOT / "index.html")
 
 NAMES = {
     "prior": "Constant (base rate)",
@@ -131,5 +133,7 @@ def render(data: dict) -> str:
 
 
 if __name__ == "__main__":
-    (APP / "dashboard.html").write_text(render(collect()), encoding="utf-8", newline="\n")
-    print(f"Wrote {APP / 'dashboard.html'}")
+    page = render(collect())
+    for path in PAGES:
+        path.write_text(page, encoding="utf-8", newline="\n")
+        print(f"Wrote {path}")

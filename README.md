@@ -39,7 +39,7 @@ This writes to `outputs/validation/` and leaves the held-out evaluation untouche
 
 ## Dashboard
 
-**Live:** https://muhammadsubhan404x.github.io/R2R-P2/app/dashboard.html
+**Live:** https://muhammadsubhan404x.github.io/R2R-P2/
 
 Or open `app/dashboard.html` in any browser. It works offline and needs no server.
 
