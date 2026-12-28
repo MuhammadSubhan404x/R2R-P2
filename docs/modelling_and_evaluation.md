@@ -21,13 +21,19 @@ for training and is reported separately.
 | CV fold 3 | train ..2021-Q3 → validate 2022 | 1,307 → 288 |
 | CV fold 4 | train ..2022-Q3 → validate 2023-Q1..Q3 | 1,593 → 227 |
 | Final fit | 2016-Q1 .. 2023-Q3 | 1,893 (124) |
-| **Test, scored once** | 2024-Q1 .. 2025-Q2 | 471 (59) |
+| **Test, not used for any choice** | 2024-Q1 .. 2025-Q2 | 471 (59) |
 | Stress test | 2025-Q3 .. 2026-Q2 | 320 |
 
 **Purging.** A label covers `[snapshot, label_window_end)`. A row may train a fold only if
 `label_window_end <= first validation snapshot`, which drops exactly one quarter before every
 validation block and before the test set (2023-Q4 is never used). Tests check this on synthetic
 data and on the real panel.
+
+**What the test set is used for.** No hyperparameter, model or threshold was chosen on it. After
+those were fixed, the same period was scored more than once: for the selected model, the
+baselines, the two ablation models and permutation importance, and in Member D's follow-up. These
+are reported as comparisons, and none of them changed the selected model. An earlier prototype was
+also scored on this period (section 4).
 
 **Why the test stops at 2025-Q2.** About 55% of all advisories in the export are dated 2026, and
 the base rate climbs (spec section 1). The main test uses label windows that close before 2026;
@@ -51,6 +57,9 @@ Pipeline
   ∈ {L2, elastic net, L1}. Gradient boosting: learning rate, depth, leaves, leaf size, L2,
   iterations.
 * The decision threshold maximises F1 on **out-of-fold CV predictions**, never on the test set.
+* **Models trained by one run: 487.** 40 candidates × 4 folds = 160 fits per search, and 3 searches
+  (see the ablation) make 480. Add 3 refits on the whole training pool and 4 fits for the
+  out-of-fold threshold.
 * The same search is run three times for the ablation: `advisory_history` only,
   `release_maintenance` only, and all features.
 
@@ -88,8 +97,10 @@ picked for its advisories.
 
 1. **The task is learnable**: PR-AUC is 3.5× the base rate and half of each quarter's top 10
    packages get a new advisory.
-2. **All of that comes from advisory history.** With L1 regularisation the search kept a single
-   feature, `adv_groups_total`, so the model is the history baseline. Release features alone
+2. **All of that comes from advisory history.** With L1 regularisation, 18 of the 21
+   weights are exactly zero. What is left is `adv_groups_total` (0.54) and two small weights
+   (±0.04) that both say whether there has been any advisory. The model therefore ranks packages
+   exactly as the history baseline does. Release features alone
    reach only 0.159, and adding them to history does not help in CV or on test. This answers the
    research question: *no measurable added value from release activity on this cohort.*
 3. **Use the score for ranking, not as a probability.** Balanced class weights raise the predicted
@@ -113,7 +124,7 @@ that gain was not trustworthy and is not reported.
 |---|---|
 | End-to-end Pipeline (preprocessing + model) | `pipeline.py` |
 | Cross-validated hyperparameter search | `search.py`, purged temporal folds from `splits.py` |
-| Held-out test evaluation | `cli.py`, test scored once after selection |
+| Held-out test evaluation | `cli.py`, only after the model and threshold are fixed |
 | Scaler not fitted before the split | inside the Pipeline; `test_scaler_is_fitted_on_training_fold_only` |
 | Test set not used for hyperparameters or threshold | `test_search_only_sees_pre_test_rows`; threshold from OOF |
 | Not only accuracy on imbalanced data | PR-AUC, ROC-AUC, P@k/R@k, Brier, balanced accuracy, CIs, baselines |

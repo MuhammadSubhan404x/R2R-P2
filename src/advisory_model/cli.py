@@ -1,7 +1,7 @@
 """Modelling and evaluation entry point.
 
     python -m advisory_panel build     # (data stage, owned separately) -> outputs/panel/
-    python -m advisory_model run       # search on training pool -> single test evaluation
+    python -m advisory_model run       # search on training pool -> held-out test evaluation
 
 Writes outputs/evaluation/ (results.md, metrics.json, cv_results.csv, forecast_latest.csv,
 figures/) and outputs/models/model.joblib.
@@ -89,7 +89,7 @@ def run(
     model = main.best_estimator_
     joblib.dump(model, model_dir / "model.joblib")
 
-    # ---- 2. held-out test: evaluated once ----------------------------------------------
+    # ---- 2. held-out test: only after every choice above is final -----------------------
     def evaluate_block(df, est, f):
         y = df["label"].to_numpy()
         p = est.predict_proba(df[f])[:, 1]

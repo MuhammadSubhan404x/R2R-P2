@@ -97,8 +97,8 @@ python -m advisory_model run
 ```
 
 About 30 seconds. It reads the panel through `load_panel()` (checked against the build
-manifest), runs the cross-validated search on the training snapshots only, evaluates the chosen
-model once on the test snapshots, and writes `outputs/evaluation/` (`results.md`,
+manifest), runs the cross-validated search on the training snapshots only, then evaluates the
+chosen model on the test snapshots, and writes `outputs/evaluation/` (`results.md`,
 `metrics.json`, `cv_results.csv`, `forecast_latest.csv`, `figures/`) and
 `outputs/models/model.joblib` (not committed). Runs are deterministic.
 
@@ -108,6 +108,8 @@ Then reload the saved Pipeline and score one row, optionally with changed values
 python -m advisory_model.predict pillow
 python -m advisory_model.predict requests --set adv_groups_total=12
 ```
+
+Features that follow from a changed value are recalculated, and impossible rows are refused.
 
 `requirements.txt` holds the exact library versions of the last run, to reproduce it.
 
