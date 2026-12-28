@@ -9,12 +9,14 @@ packages for security review. Its data comes from the
 
 | Component | Owner | Status |
 |---|---|---|
-| Research design, data audit and leakage specification | Alisha | To be added |
+| [Research design, data audit and leakage specification](docs/research_design_and_leakage.md) | Assigned to Alisha, written by [MuhammadSubhan404x](https://github.com/MuhammadSubhan404x) (Member B) | Complete |
 | **Data pipeline and panel construction** | [MuhammadSubhan404x](https://github.com/MuhammadSubhan404x) (Member B) | Complete |
 | Modelling, baselines and model selection (`advisory_model`) | Alisha (shared pipeline) and Iza Fatima, Member C (validation benchmark) | Complete |
 | Evaluation, interpretation and project reporting | Alisha (shared evaluation) and Muhammad Talha Tahir, Member D (follow-up and reporting) | Complete |
 
-**Start here:** [docs/panel_and_feature_spec.md](docs/panel_and_feature_spec.md) defines every
+**Start here:** [docs/research_design_and_leakage.md](docs/research_design_and_leakage.md) explains
+the question, the timeline and which data is safe to use.
+[docs/panel_and_feature_spec.md](docs/panel_and_feature_spec.md) defines every
 column, the label, the leakage controls, how to use the panel, and its limits.
 [docs/modelling_and_evaluation.md](docs/modelling_and_evaluation.md) explains the model stage,
 and [outputs/evaluation/results.md](outputs/evaluation/results.md) holds the generated results.
@@ -131,6 +133,7 @@ python -m advisory_model.predict requests --set adv_groups_total=12
 | `src/advisory_panel/features.py` | Features of one package at one snapshot |
 | `src/advisory_panel/panel.py` | Snapshots, entry dates, labels, final checks |
 | `src/advisory_panel/spec.py` | Column definitions and feature groups |
+| `src/advisory_panel/audit.py` | Audit of the raw fields: `python -m advisory_panel.audit` |
 | `src/advisory_panel/output.py` | Deterministic, all-or-nothing writing; `load_panel` |
 | `outputs/panel/` | The built panel |
 

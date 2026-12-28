@@ -205,9 +205,9 @@ to_forecast = load_panel(labelled=False)          # 2026-07-01 and 2026-10-01
 - **No advisory does not mean secure.** The label measures disclosure, which also depends on how
   closely a package is examined.
 
-## 10. Design choices to confirm with the team
+## 10. Design choices
 
-Alisha owns the research specification, which was not available when this was built. These choices
+The [research design](research_design_and_leakage.md) was written after the panel. These choices
 follow the project brief, and the first two are single settings in `config/panel.toml`.
 
 | Choice | Reason |
