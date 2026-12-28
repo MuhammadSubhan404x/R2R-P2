@@ -37,7 +37,9 @@ This writes to `outputs/validation/` and leaves the held-out evaluation untouche
 
 ## Dashboard
 
-Open `app/dashboard.html` in any browser. It works offline and needs no server.
+**Live:** https://muhammadsubhan404x.github.io/R2R-P2/app/dashboard.html
+
+Or open `app/dashboard.html` in any browser. It works offline and needs no server.
 
 | Screen | What it does |
 |---|---|
@@ -97,6 +99,15 @@ manifest), runs the cross-validated search on the training snapshots only, evalu
 model once on the test snapshots, and writes `outputs/evaluation/` (`results.md`,
 `metrics.json`, `cv_results.csv`, `forecast_latest.csv`, `figures/`) and
 `outputs/models/model.joblib` (not committed). Runs are deterministic.
+
+Then reload the saved Pipeline and score one row, optionally with changed values:
+
+```powershell
+python -m advisory_model.predict pillow
+python -m advisory_model.predict requests --set adv_groups_total=12
+```
+
+`requirements.txt` holds the exact library versions of the last run, to reproduce it.
 
 | Path | Purpose |
 |---|---|
