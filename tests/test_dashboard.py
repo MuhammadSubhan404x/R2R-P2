@@ -23,9 +23,10 @@ def test_data_matches_committed_results():
 
 
 def test_committed_page_is_up_to_date():
-    saved = (APP / "dashboard.html").read_text("utf-8")
-    assert saved == build.render(build.collect()), "run: python app/build_dashboard.py"
-    assert "__DATA__" not in saved
+    fresh = build.render(build.collect())
+    assert "__DATA__" not in fresh
+    for path in build.PAGES:
+        assert path.read_text("utf-8") == fresh, f"{path.name}: run python app/build_dashboard.py"
 
 
 def test_exported_model_reproduces_the_committed_results():
